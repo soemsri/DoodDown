@@ -1,0 +1,9 @@
+[project]
+name = "dooddown"
+version = "1.0.0"
+description = "DoodDown (มหาเวทย์ดูดดาว) — Unified Web Extraction Studio & Training Prototype"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
