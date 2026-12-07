@@ -62,3 +62,11 @@ DoodDown/
 └── tests/
     └── test_dooddown.py         # 9 Comprehensive Unit + Live E2E Tests
 ```
+
+
+
+Master prompt
+https://github.com/soemsri/DoodDown/blob/main/docs/master_start_prompt.md
+
+Quick prompt
+https://github.com/soemsri/DoodDown/blob/main/docs/quick_start_prompt.md
