@@ -59,10 +59,16 @@
   3. **Sources & Operator Group:** ติ๊กเลือก/ยกเลิกแหล่งข้อมูลที่ต้องการดึง, มีปุ่ม Preset แนะนำ, แสดงกลุ่ม **Operator Group** (แหล่งที่อยู่เครือข่าย/เจ้าของเดียวกันจะถูกบังคับต่อคิวและแชร์ Cooldown ร่วมกันอัตโนมัติ)
   4. **Proxy & Network Routing Config:** สวิตช์เปิด/ปิด `useProxy` → เลือกโหมด `auto_public` (ดึงและ Probe อัตโนมัติ) หรือ `custom` (ช่อง Textarea ใส่รายการ Private/ISP/Residential HTTP/SOCKS5 ทีละบรรทัด พร้อมปุ่ม Test Proxy และซ่อนรหัสผ่านเป็น `***:***`) + สวิตช์ `robotsPolicy` (`enforce | audit`) + โหมด TOR `socks5h://` (เฉพาะงาน OSINT)
 
-### 3.3 ระบบจับคู่ Worker ภายนอกและดู Fleet Telemetry (Worker Pairing & Live Fleet)
+### 3.3 ดาวน์โหลด Portable Worker เพื่อติดตั้งบนเครื่องใดก็ได้ + จับคู่สิทธิ์ & Fleet Telemetry
+- **ส่วน “ติดตั้งหรืออัปเดต Crawler Worker” บนหน้าจอ (Deploy on Any Machine / ISP / VPS — สไตล์ Bestland):**
+  - **ปุ่มดาวน์โหลด Standalone Worker ไฟล์เดียวจบ** (เช่น `/downloads/<project>-crawler-worker.pyz` หรือ `.mjs` bundled ไฟล์เดียว ไม่ต้อง `git clone` และไม่ต้องติดตั้ง repo ทั้งก้อน) พร้อมสคริปต์ Build และ Test ตรวจว่าไฟล์ดาวน์โหลดตรงกับโค้ดล่าสุดเสมอ
+  - **คำสั่ง Copy-Paste 2 ขั้นตอนพร้อม Origin ปัจจุบันอัตโนมัติ (`window.location.origin`):**
+    1. `worker setup <https://current-origin>` — สร้างไฟล์ `.env.crawler-worker.local` (สิทธิ์ `chmod 0600` / Git-ignored), สุ่ม Bearer Token เก็บเฉพาะบนเครื่องปลายทาง, **ปฏิเสธการเขียนทับหากโฟลเดอร์นั้นผูกกับ Environment อื่นแล้ว** (ป้องกันยิงสลับ Staging ↔ Production) และพิมพ์ **Pairing URL + Worker ID + SHA-256 Fingerprint 64 ตัวอักษร** (ไม่พิมพ์ Secret)
+    2. เปิดลิงก์ Pairing (หน้าจอ Auto-fill `workerId` และ `fingerprint` จาก `?worker=...&fingerprint=...` ให้ทันที แต่**ห้ามอนุมัติอัตโนมัติจากการเปิดลิงก์** ต้องให้แอดมินตรวจสอบและกดยืนยัน) จากนั้นรัน `worker run` — ใช้ **Outbound HTTPS Polling** จึง**ไม่ต้องเปิด Port ขาเข้าและไม่ต้องมีรหัส Database** นำไปวางบนเครื่องออฟฟิศ, เครื่องเน็ต ISP บ้าน หรือ Cloud VPS ใดๆ ก็ได้ทันที
+  - **Zero-Downtime Worker Update:** อธิบายและรองรับขั้นตอนอัปเดตแบบไม่เสียการจับคู่เดิม (`กด Pause → รอ running == 0 → หยุด Worker เก่า → แทนที่เฉพาะไฟล์ Worker ที่ดาวน์โหลดใหม่ในโฟลเดอร์เดิม → รันใหม่แล้วกด Resume`)
 - **Live Worker Cards:** แสดง Worker ทุกตัวที่เชื่อมต่อ, สถานะออนไลน์/ออฟไลน์ (`lastSeen < 20s`), ความจุ Bot (`capacity`), URL ที่กำลังดึงอยู่ ณ วินาทีนั้นพร้อมเวลาที่ผ่านไป (`elapsed seconds`), และ **Live Proxy Pool Stats** (`active/total`, `avgLatencyMs`, `mode`) ที่รายงานมากับ Heartbeat
-- **Explicit SHA-256 Fingerprint Pairing & Revocation (สำหรับ Distributed Outbound Worker):**
-  - หน้าจอมีฟอร์ม **จับคู่ Worker (`pair-worker`)** ด้วย `workerId` (`A-Za-z0-9_-`, 1–80 ตัว) + `SHA-256 fingerprint` 64 ตัวอักษร (ไม่ใช่ Secret Token จริง!) และปุ่ม **เพิกถอนสิทธิ์ (`revoke-worker`)** พร้อม Audit Log
+- **Explicit SHA-256 Fingerprint Pairing & Revocation:**
+  - หน้าจอมีฟอร์ม **จับคู่ Worker (`pair-worker`)** ด้วย `workerId` (`A-Za-z0-9_-`, 1–80 ตัวอักษร ห้ามมีจุด/ช่องว่าง/ชื่อสงวน) + `SHA-256 fingerprint` 64 ตัวอักษร (ไม่ใช่ Secret Token จริง!) และปุ่ม **เพิกถอนสิทธิ์ (`revoke-worker`)** พร้อม Audit Log
   - แยกสิทธิ์ขาดจากกัน: Worker Token ใช้ได้เฉพาะ Poll/Heartbeat/ส่งผลลัพธ์ **ห้ามสั่ง Play/Pause/Stop หรือแก้ Settings**; หน้าจอ Admin ห้ามส่ง Secret, Hash หรือ Lease Token กลับไปให้ฝั่ง Browser
 
 ### 3.4 แผงซ่อมงานพัง (Failed-Item Repair, Resweep & Cooldown Panel)
@@ -151,12 +157,12 @@
 ======================================================================
 9. EVENT DELIVERY, DEPLOYMENT & MANDATORY TEST SUITE
 ======================================================================
-1. **Delivery & Ops:** REST API (FastAPI + OpenAPI + Cursor Pagination + CSV/JSON Export), Commit-ordered `ChangeEvent` + **Transactional Outbox** (โหมด Enterprise), Structured JSON Logs, `Dockerfile` / `docker-compose.yml` (ตรึงเวอร์ชัน image ห้ามใช้ `latest`) และ Local Mock Sandbox สำหรับทดสอบได้ทันที
+1. **Delivery & Ops:** REST API (FastAPI + OpenAPI + Cursor Pagination + CSV/JSON Export), Endpoint ดาวน์โหลด Portable Standalone Worker (`/downloads/...`) พร้อม build script, Commit-ordered `ChangeEvent` + **Transactional Outbox** (โหมด Enterprise), Structured JSON Logs, `Dockerfile` / `docker-compose.yml` (ตรึงเวอร์ชัน image ห้ามใช้ `latest`) และ Local Mock Sandbox สำหรับทดสอบได้ทันที
 2. **Automated Tests (`pytest` + UI/API checks — ต้องรันผ่าน 100% ก่อนส่งมอบ):**
    - SSRF (IPv4/IPv6/IPv4-mapped + 302 redirect เข้า Metadata IP)
    - Response > 10MB & Gzip Bomb (> 50:1) & XXE XML
    - RFC 9309 `robots.txt` (longest-match, tie-break, `*`/`$`, 4xx/5xx)
-   - Control Plane State Machine: `Play / Pause / Resume / Stop & Drain`, CAS `controlVersion` conflict, Pause-then-Resize `parallelBots` preserving cursors, Worker Pairing/Revocation
+   - Control Plane State Machine: `Play / Pause / Resume / Stop & Drain`, CAS `controlVersion` conflict, Pause-then-Resize `parallelBots` preserving cursors, Portable Worker `setup`/download artifact freshness, SHA-256 Pairing & Revocation (และห้าม Worker สั่ง Admin actions)
    - Lease Expiry Recovery + `FencingTokenError` (409) + `Idempotency-Key` duplicate suppression
    - `429/503` Retry-After Backoff & Consecutive-Failure Cooldown vs `403/CAPTCHA` Honest `blocked` (ไม่ซ่อมซ้ำ)
    - Failed-Item `repair-failed`, `dismiss-failed`, Thai Date/Quality Gate (คัดทิ้ง Placeholder, Refetch ไม่ทับของดีเดิม), `BrowserSubrequestGuard` zero-binary

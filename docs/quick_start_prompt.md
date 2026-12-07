@@ -30,6 +30,8 @@
      - แก้ไข/เพิ่ม/ปิด-เปิด **Sources (URL เป้าหมาย)**, ตั้งค่า `delayMs`, `jitterMs`, `timeoutMs`, `maxRetries`, `robotsPolicy (enforce/audit)`, โหมดรอบจำกัด vs วนดึงต่อเนื่อง (`rescanMinutes`)
      - ตั้งค่า **Proxy Panel:** สวิตช์เปิด/ปิด Proxy, เลือกโหมด `auto_public` หรือ `custom` (กรอก HTTP/SOCKS5 ทีละบรรทัดพร้อมปุ่มทดสอบ และซ่อนรหัสผ่านเป็น `***:***`)
      - ค่า Settings ที่แก้ใหม่ใช้กับ **"รอบใหม่"** เท่านั้น ไม่แอบเปลี่ยนค่าระหว่างรอบที่กำลังรัน
+   - **ดาวน์โหลด Portable Crawler Worker (ติดตั้งบนเครื่องใดก็ได้ — สไตล์ Bestland):**
+     - มีส่วน **“ติดตั้งหรืออัปเดต Worker”** บนหน้าจอพร้อมปุ่มดาวน์โหลดไฟล์ Standalone Worker ไฟล์เดียวจบ (`/downloads/<project>-crawler-worker.<ext>` ไม่ต้อง `git clone`) + คำสั่ง 2 ขั้นตอน (`setup <origin>` สร้าง `.env.crawler-worker.local` พร้อมพิมพ์ Pairing URL & SHA-256 Fingerprint 64 ตัวอักษร → แอดมินกด **อนุมัติ Worker** บนหน้าจอ → รัน `run` แบบ Outbound HTTPS Polling โดยไม่ต้องเปิด Port ขาเข้าและไม่ต้องใช้รหัส DB; รองรับปุ่มเพิกถอนสิทธิ์ และอัปเดตไฟล์ใหม่ได้โดยไม่ต้อง Pair ซ้ำ)
    - **แดชบอร์ดติดตามผล & ตรวจข้อมูล:**
      - แสดง Metric Cards (`กำลังดึง`, `รอคิว`, `สำเร็จ`, `ไม่สำเร็จ`, `ถูกปิดกั้น`, `Success Rate = S / (S + F + Blocked)`), Progress Bar, Live Worker Heartbeat & URL ที่กำลังดึง, ตารางคิวงาน (กรองตามสถานะ/เว็บได้), Event Log ล่าสุด และหน้าตรวจดูข้อมูลที่ดึงได้ + DLQ + ปุ่ม **Export CSV / JSON**
 
@@ -52,5 +54,5 @@
 
 7. **Local Sandbox & Automated Tests (`pytest`):**
    - สร้าง Mock Target Server ในตัวสำหรับทดลองกด Play/Pause/Stop/Repair ได้ทันทีโดยไม่ต้องยิงเว็บจริง
-   - เขียนและรัน `pytest` ยืนยันครบ: SSRF, Gzip Bomb, XXE, `robots.txt`, `Play/Pause/Stop & Drain`, Fencing Token, Idempotency, `429/503` Retry vs `403` Blocked, Thai Date/Quality Gate และ E2E Flow ให้ผ่าน 100% ก่อนส่งมอบพร้อมคำสั่งรันใช้งาน
+   - เขียนและรัน `pytest` ยืนยันครบ: SSRF, Gzip Bomb, XXE, `robots.txt`, `Play/Pause/Stop & Drain`, Portable Worker Download + SHA-256 Pairing/Revocation, Fencing Token, Idempotency, `429/503` Retry vs `403` Blocked, Thai Date/Quality Gate และ E2E Flow ให้ผ่าน 100% ก่อนส่งมอบพร้อมคำสั่งรันใช้งาน
 ````
