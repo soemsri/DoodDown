@@ -1,16 +1,7 @@
 # ✦ DoodDown Studio (มหาเวทย์ดูดดาว)
 
 **Unified Web Extraction Prototype & Corporate Training Suite**  
-ซอฟต์แวร์ต้นแบบสำหรับการดึงข้อมูลจากเว็บไซต์และชุดเอกสารการสอนสำหรับอบรมพนักงาน 20 ท่าน ซึ่งสำรวจและสังเคราะห์องค์ความรู้จริงมาจาก **8 โปรเจกต์ใน `D:\Gemini\Project`**:
-
-- **Bestland** — Outbound-Polling Crawler Worker, Steel Browser Slot Isolation, Operator-Group Pacing + Jitter, Dynamic ProxyPool, Play/Pause/Stop/Drain, Honest Anti-Bot Detection
-- **Billionaire** — Dynamic Proxy Discovery & Concurrent TLS Probe (`/cdn-cgi/trace`), `SafeHttpClient` (SSRF + Redirect Hop Verification + 10MB Cap + Gzip Bomb 50:1), `httpcore` SOCKS5 Timeout Guard, Bad-Payload Detection, Anti-Scraping Defense Perspective
-- **NewsSweeper** — Durable Job Queue (`Lease Token` + `Fence Token` + `Idempotency Key`), Per-Domain Rate Limiter & Backpressure, Error Classification & Retry Policy, XXE-Safe RSS/Atom/Sitemap Parsers, Multi-Layer JSON-LD/OpenGraph/DOM Extractor, `BrowserSubrequestGuard`
-- **ThailandData** — Multi-Queue Worker Isolation (`daily` / `backfill`), RFC 9309 `robots.txt` Compliance Engine, Rights-Gated Ingestion
-- **Artex** — Egress Noise Profiles (`quiet` / `balanced` / `aggressive`), Token Bucket & Concurrency Governance
-- **Insurance** — Stateful `AccountRunner` Worker, Idle Session Auto-Close & Safety Guard Rails
-- **TradingAgents** — `curl_cffi` TLS Fingerprint Impersonation, Thai Buddhist Era (`พ.ศ. ↔ ค.ศ.`) Normalization & HTML Table Parsing
-- **VirtualOffice** — SHA-256 & Semantic Content Fingerprinting for Deduplication
+ซอฟต์แวร์ต้นแบบสำหรับการดึงข้อมูลจากเว็บไซต์และชุดเอกสารการสอน
 
 ---
 
